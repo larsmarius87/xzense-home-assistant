@@ -1,4 +1,4 @@
-name: Validate and release Xzense 0.6.0 Beta
+name: Validate and release Xzense 0.6.0b
 on:
   push:
     branches:
@@ -11,7 +11,7 @@ on:
       - tools/test_bluetooth_discovery.py
       - tools/test_xzense_duplicate_discovery.py
       - hacs.json
-      - docs/releases/0.6.0-beta.md
+      - docs/releases/0.6.0b.md
   workflow_dispatch:
 permissions:
   contents: write
@@ -41,7 +41,7 @@ jobs:
           app=Path('custom_components/xzense')
           manifest=json.loads((app/'manifest.json').read_text())
           assert manifest['domain']=='xzense'
-          assert manifest['version']=='0.6.0-beta'
+          assert manifest['version']=='0.6.0b'
           assert json.loads(Path('hacs.json').read_text())['name']=='Xzense'
           client=(app/'client.py').read_text()
           assert 'DEFAULT_UPDATE_INTERVAL_MINUTES = 10' in client
@@ -49,9 +49,9 @@ jobs:
           init=(app/'__init__.py').read_text()
           assert 'add_extra_js_url(hass, card_url)' in init
           card=(app/'www/xzense-card.js').read_text()
-          assert 'Xzense 0.6.0 Beta' in card
+          assert 'Xzense 0.6.0b' in card
           assert "mdi:turbine" in card and "mdi:z-wave" in card
-          print('Xzense 0.6.0 Beta build checks passed')
+          print('Xzense 0.6.0b build checks passed')
           PY
       - name: Package integration
         run: |
@@ -59,7 +59,7 @@ jobs:
           from pathlib import Path
           from zipfile import ZIP_DEFLATED, ZipFile
           app=Path('custom_components/xzense')
-          out=Path('dist/xzense-0.6.0-beta.zip')
+          out=Path('dist/xzense-0.6.0b.zip')
           out.parent.mkdir(exist_ok=True)
           with ZipFile(out,'w',ZIP_DEFLATED,compresslevel=9) as z:
               for f in sorted(app.rglob('*')):
@@ -73,14 +73,14 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          VERSION="0.6.0-beta"
+          VERSION="0.6.0b"
           if gh release view "$VERSION" --repo "${{ github.repository }}" >/dev/null 2>&1; then
             echo "Release $VERSION already exists; refusing to replace it."
             exit 1
           fi
           gh release create "$VERSION" \
             --repo "${{ github.repository }}" \
-            --title "Xzense 0.6.0 Beta" \
+            --title "Xzense 0.6.0b" \
             --notes-file "docs/releases/$VERSION.md" \
             --prerelease \
-            "dist/xzense-0.6.0-beta.zip"
+            "dist/xzense-0.6.0b.zip"

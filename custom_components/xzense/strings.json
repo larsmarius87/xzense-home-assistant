@@ -1,5 +1,5 @@
 {
-  "title": "Xzense Alpha",
+  "title": "Xzense",
   "config": {
     "step": {
       "user": {
@@ -14,7 +14,7 @@
         }
       },
       "bluetooth_confirm": {
-        "title": "Set up Xzense Alpha",
+        "title": "Set up Xzense",
         "description": "Enter the four-character PIN shown under Network → Bluetooth on the Xzense control panel.",
         "data": {
           "pin": "Xzense PIN"

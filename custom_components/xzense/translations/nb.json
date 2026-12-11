@@ -1,5 +1,5 @@
 {
-  "title": "Xzense Alpha",
+  "title": "Xzense",
   "config": {
     "step": {
       "user": {
@@ -14,7 +14,7 @@
         }
       },
       "bluetooth_confirm": {
-        "title": "Konfigurer Xzense Alpha",
+        "title": "Konfigurer Xzense",
         "description": "Skriv inn den fire tegn lange PIN-koden som vises under Nettverk → Bluetooth på Xzense-kontrollpanelet.",
         "data": {
           "pin": "Xzense-PIN"

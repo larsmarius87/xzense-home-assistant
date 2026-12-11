@@ -1,15 +1,15 @@
 # Xzense – komplett endringslogg
 
-> **Marketplace-distribusjon:** Forberedt testversjon **0.6.0 Beta** med domenet `xzense`. Pakken er ikke lastet opp eller publisert. Historiske observasjoner nedenfor kan være overstyrt av nyere firmwarekartlegging.
+> **Marketplace-distribusjon:** Marketplace-testversjon **0.6.0b** med domenet `xzense`. Historiske observasjoner nedenfor kan være overstyrt av nyere firmwarekartlegging.
 
-## 0.6.0 Beta – Oppdatert kort og Bluetooth-standarder (11.12.2026)
+## 0.6.0b – Oppdatert kort og Bluetooth-standarder (11.12.2026)
 
 - Standard Bluetooth-oppdatering i hvile endret til 10 minutter; aktiv drift bruker 60 sekunder. Eksplisitt lagrede valg beholdes.
 - Dashboardkortet har navigasjon nederst med ikoner og verktøytips, stor Start fyring-knapp og justerbare overskrifts- og ikonvalg. Kortmodulen lastes automatisk og vises i kortvelgeren.
 - Bluetooth-statusikonet vises grått når det er frakoblet og blått når det er tilkoblet. Dato og klokkeslett vises først ved feil eller når data er eldre enn 48 timer.
 - Fjernet overflødig undertekst og oppdatert kortets versjonsmerking.
 - Boost beholder `mdi:turbine`; Z-Wave-radiolink og signalstolper er beholdt.
-- Dette er en lokal testbuild. Den er ikke lastet opp eller publisert.
+- Publisert som prerelease med versjonen `0.6.0b`.
 
 ## 0.5.28.9 – Stopp gjentatt automatisk oppdagelse av Xzense (16.11.2026)
 
