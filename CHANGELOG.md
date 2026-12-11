@@ -1,6 +1,13 @@
 # Xzense – komplett endringslogg
 
-> **Marketplace-distribusjon:** Stabil utgivelse **0.6.0** med domenet `xzense`. Historiske observasjoner nedenfor kan være overstyrt av nyere firmwarekartlegging.
+> **Marketplace-distribusjon:** Stabil utgivelse **0.6.1** med domenet `xzense`. Historiske observasjoner nedenfor kan være overstyrt av nyere firmwarekartlegging.
+
+## 0.6.1 – Systemtema og ryddigere hovedkort (11.12.2026)
+
+- Kortet følger Home Assistants aktive lys-/mørkmodus som standard. Velg også System, Mørkt eller Lyst fra kortets temavelger.
+- Fjernet den overflødige «Driftsstatus»-etiketten over selve driftstilstanden.
+- Hovedfanens ikon er endret fra peis til flamme (`mdi:fire`).
+- Ny stabil kortressursversjon tømmer nettleserens gamle kortbuffer ved oppdatering.
 
 ## 0.6.0 – Nytt kortdesign og Bluetooth-standarder (11.12.2026)
 

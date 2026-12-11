@@ -4,7 +4,7 @@
 
 An unofficial Home Assistant integration for **Exodraft Xzense**, providing extensive monitoring, control and configuration over Bluetooth Low Energy (BLE). Alongside the functions available in the official app, it exposes additional settings, sensors and diagnostics directly in Home Assistant.
 
-**Current Marketplace release: 0.6.0** · Integration name: **Xzense** · Domain and folder: `xzense`
+**Current Marketplace release: 0.6.1** · Integration name: **Xzense** · Domain and folder: `xzense`
 
 [![GitHub downloads](https://img.shields.io/github/downloads/larsmarius87/xzense-home-assistant/total?label=downloads)](https://github.com/larsmarius87/xzense-home-assistant/releases)
 
@@ -49,7 +49,7 @@ The integration is installed to `custom_components/xzense/`. For a fresh install
 
 ### Current status and limitations
 
-- Version **0.6.0** is the current stable Marketplace release.
+- Version **0.6.1** is the current stable Marketplace release.
 - The main features are based on the corrected **0.5.27** codebase, with native entity icon fixes and the shorter integration name.
 - Some Bluetooth writes and advanced controller settings still require live testing.
 - A Home Assistant firing-session history is planned, not implemented.
@@ -67,7 +67,7 @@ For stability and safety, make a Home Assistant backup before experimental updat
 
 En uoffisiell Home Assistant-integrasjon for **Exodraft Xzense** med omfattende overvåking, styring og konfigurasjon via Bluetooth Low Energy (BLE). I tillegg til funksjonene fra originalappen gir den tilgang til flere innstillinger, sensorer og diagnostikk direkte i Home Assistant.
 
-**Gjeldende Marketplace-utgivelse: 0.6.0** · Integrasjonsnavn: **Xzense** · Domene og mappe: `xzense`
+**Gjeldende Marketplace-utgivelse: 0.6.1** · Integrasjonsnavn: **Xzense** · Domene og mappe: `xzense`
 
 **Bluetooth-oppdagelse:** Automatisk oppsett krever annonsert navn som starter med `Xzense`. Gjentatte forslag blokkeres dersom annonsert MAC eller normalisert panelnavn samsvarer med en eksisterende Xzense-oppføring. Manuell registrering med Bluetooth-adresse og PIN fungerer fortsatt, også for separate paneler med samme navn.
 
@@ -108,7 +108,7 @@ Integrasjonen installeres i `custom_components/xzense/`. Ved nyinstallasjon tren
 
 ### Status og begrensninger
 
-- **0.6.0** er gjeldende stabile Marketplace-utgivelse.
+- **0.6.1** er gjeldende stabile Marketplace-utgivelse.
 - Funksjonaliteten bygger på korrigert **0.5.27**, med oppdaterte integrasjonsikoner og kortere integrasjonsnavn.
 - Enkelte Bluetooth-skrivekommandoer og avanserte innstillinger trenger fortsatt fysisk testing.
 - Egen fyringslogg i Home Assistant er planlagt, men ikke implementert.
