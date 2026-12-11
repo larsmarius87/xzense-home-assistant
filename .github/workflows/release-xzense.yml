@@ -1,25 +1,20 @@
-name: Validate and release Xzense 0.6.0b
+name: Validate and release Xzense 0.6.0
 on:
   push:
     branches:
       - HACS
-    paths:
-      - .github/workflows/prepare-hacs-0528.yml
-      - custom_components/xzense/**
-      - tools/xzense_card_05281.js
-      - tools/test_card_05281.cjs
-      - tools/test_bluetooth_discovery.py
-      - tools/test_xzense_duplicate_discovery.py
-      - hacs.json
-      - docs/releases/0.6.0b.md
+    tags:
+      - 0.6.0
   workflow_dispatch:
 permissions:
   contents: write
 jobs:
-  validate-and-release:
+  validate-and-package:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.13'
@@ -41,7 +36,7 @@ jobs:
           app=Path('custom_components/xzense')
           manifest=json.loads((app/'manifest.json').read_text())
           assert manifest['domain']=='xzense'
-          assert manifest['version']=='0.6.0b0'
+          assert manifest['version']=='0.6.0'
           assert json.loads(Path('hacs.json').read_text())['name']=='Xzense'
           client=(app/'client.py').read_text()
           assert 'DEFAULT_UPDATE_INTERVAL_MINUTES = 10' in client
@@ -49,9 +44,10 @@ jobs:
           init=(app/'__init__.py').read_text()
           assert 'add_extra_js_url(hass, card_url)' in init
           card=(app/'www/xzense-card.js').read_text()
-          assert 'Xzense 0.6.0b' in card
-          assert "mdi:turbine" in card and "mdi:z-wave" in card
-          print('Xzense 0.6.0b build checks passed')
+          assert 'Xzense 0.6.0' in card
+          assert 'mdi:turbine' in card and 'mdi:z-wave' in card
+          assert 'mdi:tablet' in card and 'transform:rotate(90deg)' in card
+          print('Xzense 0.6.0 checks passed')
           PY
       - name: Package integration
         run: |
@@ -59,7 +55,7 @@ jobs:
           from pathlib import Path
           from zipfile import ZIP_DEFLATED, ZipFile
           app=Path('custom_components/xzense')
-          out=Path('dist/xzense-0.6.0b.zip')
+          out=Path('dist/xzense-0.6.0.zip')
           out.parent.mkdir(exist_ok=True)
           with ZipFile(out,'w',ZIP_DEFLATED,compresslevel=9) as z:
               for f in sorted(app.rglob('*')):
@@ -67,16 +63,23 @@ jobs:
                       z.write(f,Path('custom_components')/'xzense'/f.relative_to(app))
           with ZipFile(out) as z:
               assert z.testzip() is None
+              manifest=json.loads(z.read('custom_components/xzense/manifest.json'))
+              assert manifest['version']=='0.6.0'
           PY
-      - name: Publish prerelease asset
+      - name: Publish stable release asset
+        if: github.ref == 'refs/tags/0.6.0'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          VERSION="0.6.0b"
-          # Retarget the existing release tag to this corrected manifest commit.
-          git push --force origin "$GITHUB_SHA:refs/tags/$VERSION"
+          VERSION="0.6.0"
+          if ! gh release view "$VERSION" --repo "${{ github.repository }}" >/dev/null 2>&1; then
+            gh release create "$VERSION" \
+              --repo "${{ github.repository }}" \
+              --title "Xzense 0.6.0" \
+              --notes-file docs/releases/0.6.0.md
+          fi
           gh release upload "$VERSION" \
             --repo "${{ github.repository }}" \
             --clobber \
-            "dist/xzense-0.6.0b.zip"
+            "dist/xzense-0.6.0.zip"

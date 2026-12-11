@@ -1,17 +1,17 @@
 # Xzense – komplett endringslogg
 
-> **Marketplace-distribusjon:** Marketplace-testversjon **0.6.0b** med domenet `xzense`. Historiske observasjoner nedenfor kan være overstyrt av nyere firmwarekartlegging.
+> **Marketplace-distribusjon:** Stabil utgivelse **0.6.0** med domenet `xzense`. Historiske observasjoner nedenfor kan være overstyrt av nyere firmwarekartlegging.
 
-## 0.6.0b – Oppdatert kort og Bluetooth-standarder (11.12.2026)
-
-- Manifestversjonen er formatert som `0.6.0b0`, som godtas av Home Assistant. Release-taggen og ZIP-pakken peker nå begge på den korrigerte manifestversjonen.
+## 0.6.0 – Nytt kortdesign og Bluetooth-standarder (11.12.2026)
 
 - Standard Bluetooth-oppdatering i hvile endret til 10 minutter; aktiv drift bruker 60 sekunder. Eksplisitt lagrede valg beholdes.
-- Dashboardkortet har navigasjon nederst med ikoner og verktøytips, stor Start fyring-knapp og justerbare overskrifts- og ikonvalg. Kortmodulen lastes automatisk og vises i kortvelgeren.
+- Dashboardkortet bruker samme design på alle fem fanene, med mørkt og lyst tema og informasjonsfelt med ensartet utforming. Kortmodulen lastes automatisk og vises i kortvelgeren.
+- Hovedfanen viser driftsstatus, pipetemperatur, viftehastighet og fyringsvarighet før fyringsknappene. Inne-, ute- og lufttrykksverdier vises under viftejusteringen.
+- Bunnmenyen viser ikoner med fanenavn ved hover. Overskrift og ikoner kan tilpasses i kortredigeringen.
 - Bluetooth-statusikonet vises grått når det er frakoblet og blått når det er tilkoblet. Dato og klokkeslett vises først ved feil eller når data er eldre enn 48 timer.
-- Fjernet overflødig undertekst og oppdatert kortets versjonsmerking.
+- Kontrollpanel-fanen bruker et rotert nettbrettikon. Fabrikkstandarder vises i hjelpeteksten når de er kjent.
 - Boost beholder `mdi:turbine`; Z-Wave-radiolink og signalstolper er beholdt.
-- Publisert som prerelease med versjonen `0.6.0b`.
+- Publisert som stabil Marketplace-utgivelse med versjonen `0.6.0`.
 
 ## 0.5.28.9 – Stopp gjentatt automatisk oppdagelse av Xzense (16.11.2026)
 
