@@ -1,6 +1,11 @@
 # Xzense – komplett endringslogg
 
-> **Marketplace-distribusjon:** Stabil utgivelse **0.6.1** med domenet `xzense`. Historiske observasjoner nedenfor kan være overstyrt av nyere firmwarekartlegging.
+> **Marketplace-distribusjon:** Stabil utgivelse **0.6.2** med domenet `xzense`. Historiske observasjoner nedenfor kan være overstyrt av nyere firmwarekartlegging.
+
+## 0.6.2 – Kortinnstillinger og sliderstyring (11.12.2026)
+
+- Temavalg flyttet fra den synlige kortflaten til kortredigeringen.
+- Viftehastighet på hovedfanen lagres når slideren slippes; de øvrige innstillingene beholder Lagre-knappen.
 
 ## 0.6.1 – Systemtema og ryddigere hovedkort (11.12.2026)
 

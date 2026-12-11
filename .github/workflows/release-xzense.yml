@@ -1,10 +1,10 @@
-name: Validate and release Xzense 0.6.1
+name: Validate and release Xzense 0.6.2
 on:
   push:
     branches:
       - HACS
     tags:
-      - 0.6.1
+      - 0.6.2
   workflow_dispatch:
 permissions:
   contents: write
@@ -36,7 +36,7 @@ jobs:
           app=Path('custom_components/xzense')
           manifest=json.loads((app/'manifest.json').read_text())
           assert manifest['domain']=='xzense'
-          assert manifest['version']=='0.6.1'
+          assert manifest['version']=='0.6.2'
           assert json.loads(Path('hacs.json').read_text())['name']=='Xzense'
           client=(app/'client.py').read_text()
           assert 'DEFAULT_UPDATE_INTERVAL_MINUTES = 10' in client
@@ -44,10 +44,10 @@ jobs:
           init=(app/'__init__.py').read_text()
           assert 'add_extra_js_url(hass, card_url)' in init
           card=(app/'www/xzense-card.js').read_text()
-          assert 'Xzense 0.6.1' in card
+          assert 'Xzense 0.6.2' in card
           assert 'mdi:turbine' in card and 'mdi:z-wave' in card
           assert 'mdi:tablet' in card and 'transform:rotate(90deg)' in card
-          print('Xzense 0.6.1 checks passed')
+          print('Xzense 0.6.2 checks passed')
           PY
       - name: Package integration
         run: |
@@ -56,7 +56,7 @@ jobs:
           from pathlib import Path
           from zipfile import ZIP_DEFLATED, ZipFile
           app=Path('custom_components/xzense')
-          out=Path('dist/xzense-0.6.1.zip')
+          out=Path('dist/xzense-0.6.2.zip')
           out.parent.mkdir(exist_ok=True)
           with ZipFile(out,'w',ZIP_DEFLATED,compresslevel=9) as z:
               for f in sorted(app.rglob('*')):
@@ -65,22 +65,22 @@ jobs:
           with ZipFile(out) as z:
               assert z.testzip() is None
               manifest=json.loads(z.read('custom_components/xzense/manifest.json'))
-              assert manifest['version']=='0.6.1'
+              assert manifest['version']=='0.6.2'
           PY
       - name: Publish stable release asset
-        if: github.ref == 'refs/tags/0.6.1' || github.event_name == 'workflow_dispatch'
+        if: github.ref == 'refs/tags/0.6.2' || github.event_name == 'workflow_dispatch'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          VERSION="0.6.1"
+          VERSION="0.6.2"
           if ! gh release view "$VERSION" --repo "${{ github.repository }}" >/dev/null 2>&1; then
             gh release create "$VERSION" \
               --repo "${{ github.repository }}" \
-              --title "Xzense 0.6.1" \
-              --notes-file docs/releases/0.6.1.md
+              --title "Xzense 0.6.2" \
+              --notes-file docs/releases/0.6.2.md
           fi
           gh release upload "$VERSION" \
             --repo "${{ github.repository }}" \
             --clobber \
-            "dist/xzense-0.6.1.zip"
+            "dist/xzense-0.6.2.zip"
