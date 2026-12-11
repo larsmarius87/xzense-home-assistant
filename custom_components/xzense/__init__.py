@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
+from homeassistant.components.frontend import add_extra_js_url
 from homeassistant.components.http import StaticPathConfig
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import CONF_ADDRESS, Platform
@@ -13,7 +14,7 @@ from homeassistant.helpers import entity_registry as er
 
 from .burnout_notifications import BurnoutNotificationManager
 from .client import XzenseClient
-from .const import CONF_NAME, CONF_PIN, DEFAULT_NAME, DOMAIN
+from .const import CONF_NAME, CONF_PIN, DEFAULT_NAME, DOMAIN, VERSION
 from .sensor import DIAGNOSTIC_SENSORS, CORE_DIAGNOSTIC_KEYS
 
 PLATFORMS = [
@@ -34,9 +35,10 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     hass.data.setdefault(DOMAIN, {})
 
     # The Lovelace card is bundled with the integration and served from
-    # a stable static URL. Users only need to register this JS module once
-    # in Settings > Dashboards > Resources (no copy into /config/www).
+    # a stable static URL and loaded globally so it appears in the card picker
+    # without manually adding a Lovelace resource.
     if not hass.data[DOMAIN].get("_frontend_registered"):
+        card_url = f"/api/xzense/xzense-card.js?v={VERSION}"
         await hass.http.async_register_static_paths([
             StaticPathConfig(
                 "/api/xzense/xzense-card.js",
@@ -44,6 +46,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
                 False,
             )
         ])
+        add_extra_js_url(hass, card_url)
         hass.data[DOMAIN]["_frontend_registered"] = True
 
     client = XzenseClient(

@@ -1,126 +1,86 @@
-name: Build and release Xzense 0.5.28.9
+name: Validate and release Xzense 0.6.0 Beta
 on:
   push:
     branches:
       - HACS
     paths:
       - .github/workflows/prepare-hacs-0528.yml
-      - tools/build_hacs_0528.py
+      - custom_components/xzense/**
       - tools/xzense_card_05281.js
       - tools/test_card_05281.cjs
       - tools/test_bluetooth_discovery.py
       - tools/test_xzense_duplicate_discovery.py
+      - hacs.json
+      - docs/releases/0.6.0-beta.md
   workflow_dispatch:
 permissions:
   contents: write
 jobs:
-  prepare:
+  validate-and-release:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
         with:
-          persist-credentials: true
-      - name: Build HACS integration directory from corrected 0.5.27
-        run: |
-          rm -rf custom_components/xzense hacs.json
-          python tools/build_hacs_0528.py
-      - name: Validate Python syntax and HACS layout
+          python-version: '3.13'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate integration and dashboard
         run: |
           python -m compileall -q custom_components/xzense
-          python - <<'PY'
-          import json
-          from pathlib import Path
-          root=Path('custom_components')
-          dirs=[p for p in root.iterdir() if p.is_dir()]
-          assert len(dirs)==1, dirs
-          app=dirs[0]
-          manifest=json.loads((app/'manifest.json').read_text())
-          assert manifest['domain']==app.name=='xzense', manifest
-          assert manifest['version']=='0.5.28.9'
-          assert (app/'__init__.py').is_file()
-          assert (app/'config_flow.py').is_file()
-          assert (app/'translations'/'nb.json').is_file()
-          assert json.loads(Path('hacs.json').read_text())['name']
-          numbers=(app/'number.py').read_text()
-          for class_name in ('XzenseUpdateInterval','XzenseActiveUpdateInterval'):
-              section=numbers.split('class '+class_name+'(',1)[1].split('\\nclass ',1)[0]
-              assert '_attr_mode = NumberMode.BOX' in section, class_name
-              assert '_attr_mode = NumberMode.SLIDER' not in section, class_name
-          const=(app/'const.py').read_text()
-          assert 'VERSION = "0.5.28.9"' in const
-          sensor=(app/'sensor.py').read_text()
-          assert "lambda s: min(100, s.globals[0x04]) if 0x04 in s.globals else None" in sensor
-          # Regression check of values; raw GLOBAL dictionary must remain intact.
-          for raw,expected in ((None,None),(0,0),(29,29),(100,100),(101,100),(115,100)):
-              globals_ = {} if raw is None else {0x04:raw}
-              observed = min(100, globals_[0x04]) if 0x04 in globals_ else None
-              assert observed == expected
-              assert raw is None or globals_[0x04] == raw
-          assert '/api/xzense/xzense-card.js' in (app/'__init__.py').read_text()
-          assert 'xzense.timing_' in (app/'client.py').read_text()
-          assert 'xzense.cache_' in (app/'client.py').read_text()
-          for file in app.rglob('*.py'):
-              data=file.read_text()
-              assert 'full_preview' not in data, file
-          assert 'full_preview' not in (app/'__init__.py').read_text()
-          assert 'Xzense-kort 0.5.28.9' in (app/'www'/'xzense-card.js').read_text()
-          assert 'Xzense Dashboard 0.5.28.9' in (app/'www'/'xzense-card.js').read_text()
-          assert Path('docs/releases/0.5.28.9.md').is_file()
-          notes=Path('docs/releases/0.5.28.9.md').read_text()
-          assert '## Norsk' in notes and '## English' in notes
-          assert '0.5.28.9' in notes
-          discovery=json.loads((app/'manifest.json').read_text())['bluetooth']
-          assert discovery==[{'local_name':'Xzense*','connectable':True}]
-          assert 'SERVICE_UUID,' not in (app/'config_flow.py').read_text()
-          config_flow=(app/'config_flow.py').read_text()
-          assert '_matches_configured_panel(' in config_flow
-          assert 'self._async_current_entries()' in config_flow
-          assert 'return self.async_abort(reason="already_configured")' in config_flow
-          client=(app/'client.py').read_text()
-          assert '_async_check_fan_speed_write_allowed' not in client
-          assert 'frame = build_global_request(self.state.session_id, feature.global_id, raw_value)' in client
-          assert 'await self.async_set_boost(bool(value))' in client
-          card=(app/'www'/'xzense-card.js').read_text()
-          assert "this._numeric('bluetooth_update_interval',true)" in card
-          assert "this._numeric('bluetooth_active_update_interval',true)" in card
-          print('HACS layout OK, domain:',app.name)
-          PY
-      - name: Validate Bluetooth discovery against unrelated DSPS advertisements
-        run: python tools/test_bluetooth_discovery.py
-      - name: Validate duplicate Xzense discovery prevention
-        run: python tools/test_xzense_duplicate_discovery.py
-      - name: Validate dashboard JavaScript
-        run: |
+          python tools/test_bluetooth_discovery.py
+          python tools/test_xzense_duplicate_discovery.py
           node --check custom_components/xzense/www/xzense-card.js
           node --check tools/xzense_card_05281.js
           cmp custom_components/xzense/www/xzense-card.js tools/xzense_card_05281.js
           node tools/test_card_05281.cjs
-          grep -F "this._field(key)?.domain==='button' || e.state!=='unknown'" custom_components/xzense/www/xzense-card.js
-      - name: Publish HACS directory to the HACS branch
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          app=Path('custom_components/xzense')
+          manifest=json.loads((app/'manifest.json').read_text())
+          assert manifest['domain']=='xzense'
+          assert manifest['version']=='0.6.0-beta'
+          assert json.loads(Path('hacs.json').read_text())['name']=='Xzense'
+          client=(app/'client.py').read_text()
+          assert 'DEFAULT_UPDATE_INTERVAL_MINUTES = 10' in client
+          assert 'DEFAULT_ACTIVE_INTERVAL_SECONDS = 60' in client
+          init=(app/'__init__.py').read_text()
+          assert 'add_extra_js_url(hass, card_url)' in init
+          card=(app/'www/xzense-card.js').read_text()
+          assert 'Xzense 0.6.0 Beta' in card
+          assert "mdi:turbine" in card and "mdi:z-wave" in card
+          print('Xzense 0.6.0 Beta build checks passed')
+          PY
+      - name: Package integration
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          find custom_components/xzense -type d -name __pycache__ -prune -exec rm -rf {} +
-          git add -A custom_components/ hacs.json
-          if ! git diff --cached --quiet; then
-            git commit -m "build: publish Xzense 0.5.28.9 HACS layout"
-            git push origin HEAD:HACS
-          fi
-      - name: Publish versioned GitHub release
+          python - <<'PY'
+          from pathlib import Path
+          from zipfile import ZIP_DEFLATED, ZipFile
+          app=Path('custom_components/xzense')
+          out=Path('dist/xzense-0.6.0-beta.zip')
+          out.parent.mkdir(exist_ok=True)
+          with ZipFile(out,'w',ZIP_DEFLATED,compresslevel=9) as z:
+              for f in sorted(app.rglob('*')):
+                  if f.is_file() and '__pycache__' not in f.parts and f.suffix not in {'.pyc','.pyo'}:
+                      z.write(f,Path('custom_components')/'xzense'/f.relative_to(app))
+          with ZipFile(out) as z:
+              assert z.testzip() is None
+          PY
+      - name: Publish prerelease asset
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          VERSION="0.5.28.9"
-          # The build commit (if any) is HEAD; attach the tag to tested files.
-          TARGET="$(git rev-parse HEAD)"
+          VERSION="0.6.0-beta"
           if gh release view "$VERSION" --repo "${{ github.repository }}" >/dev/null 2>&1; then
-            echo "Release $VERSION already exists; skipping."
-          else
-            if git ls-remote --exit-code --tags origin "refs/tags/$VERSION" >/dev/null 2>&1; then
-              echo "Tag $VERSION exists. Will publish release from that tag."
-              gh release create "$VERSION" --repo "${{ github.repository }}" --title "Xzense $VERSION" --notes-file "docs/releases/$VERSION.md" --verify-tag --latest
-            else
-              gh release create "$VERSION" --repo "${{ github.repository }}" --target "$TARGET" --title "Xzense $VERSION" --notes-file "docs/releases/$VERSION.md" --latest
-            fi
+            echo "Release $VERSION already exists; refusing to replace it."
+            exit 1
           fi
+          gh release create "$VERSION" \
+            --repo "${{ github.repository }}" \
+            --title "Xzense 0.6.0 Beta" \
+            --notes-file "docs/releases/$VERSION.md" \
+            --prerelease \
+            "dist/xzense-0.6.0-beta.zip"

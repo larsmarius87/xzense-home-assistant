@@ -4,7 +4,9 @@
 
 An unofficial Home Assistant integration for **Exodraft Xzense**, providing extensive monitoring, control and configuration over Bluetooth Low Energy (BLE). Alongside the functions available in the official app, it exposes additional settings, sensors and diagnostics directly in Home Assistant.
 
-**Current Marketplace test version: 0.5.28.9** · Integration name: **Xzense** · Domain and folder: `xzense`
+**Current Marketplace test version: 0.6.0 Beta** · Integration name: **Xzense** · Domain and folder: `xzense`
+
+[![GitHub downloads](https://img.shields.io/github/downloads/larsmarius87/xzense-home-assistant/total?label=downloads)](https://github.com/larsmarius87/xzense-home-assistant/releases)
 
 > **Development release:** This integration is under active development. Some controls are based on firmware analysis and have not been fully verified on a physical controller. It is not affiliated with or supported by Exodraft.
 
@@ -39,7 +41,7 @@ An unofficial Home Assistant integration for **Exodraft Xzense**, providing exte
 
 This repository currently publishes the Marketplace test integration from its **`HACS` branch**, with code installed to `custom_components/xzense/`. For a fresh installation you do not need to rename any folders or manually copy integration Python files.
 
-**Optional dashboard card:** The bundled Xzense card **automatically discovers its sensors and controls through the Home Assistant entity and device registries**, even after entity renaming. With multiple Xzense devices, select the target device in the card editor; manual entity overrides remain available. Add a card using `type: custom:xzense-card`. The dashboard resource must be registered separately (the Marketplace integration is not an independent frontend plugin). The bundled JavaScript is served at `/api/xzense/xzense-card.js`. Update the existing Lovelace resource URL to `/api/xzense/xzense-card.js?v=0.5.28.9` (JavaScript module). Older resource URLs have been removed.
+**Optional dashboard card:** The bundled Xzense card **automatically discovers its sensors and controls through the Home Assistant entity and device registries**, even after entity renaming. With multiple Xzense devices, select the target device in the card editor; manual entity overrides remain available. After installing the integration, the card module is loaded automatically and **Xzense Kontrollpanel** becomes available in the card picker. Add it to a dashboard from the picker; it is not inserted into an existing dashboard automatically.
 
 **Dashboard buttons:** Start firing, refuel and stop firing now work when Home Assistant reports a button state of `unknown` before its first use. Truly unavailable buttons remain disabled.
 
@@ -47,7 +49,7 @@ This repository currently publishes the Marketplace test integration from its **
 
 ### Current status and limitations
 
-- Version **0.5.28.9** is intended for Marketplace testing. The Marketplace layout and Python syntax are checked automatically.
+- Version **0.6.0 Beta** is a Marketplace prerelease for testing.
 - The main features are based on the corrected **0.5.27** codebase, with native entity icon fixes and the shorter integration name.
 - Some Bluetooth writes and advanced controller settings still require live testing.
 - A Home Assistant firing-session history is planned, not implemented.
@@ -65,7 +67,7 @@ For stability and safety, make a Home Assistant backup before experimental updat
 
 En uoffisiell Home Assistant-integrasjon for **Exodraft Xzense** med omfattende overvåking, styring og konfigurasjon via Bluetooth Low Energy (BLE). I tillegg til funksjonene fra originalappen gir den tilgang til flere innstillinger, sensorer og diagnostikk direkte i Home Assistant.
 
-**Gjeldende Marketplace-testversjon: 0.5.28.9** · Integrasjonsnavn: **Xzense** · Domene og mappe: `xzense`
+**Marketplace-testversjon: 0.6.0 Beta** · Integrasjonsnavn: **Xzense** · Domene og mappe: `xzense`
 
 **Bluetooth-oppdagelse:** Automatisk oppsett krever annonsert navn som starter med `Xzense`. Gjentatte forslag blokkeres dersom annonsert MAC eller normalisert panelnavn samsvarer med en eksisterende Xzense-oppføring. Manuell registrering med Bluetooth-adresse og PIN fungerer fortsatt, også for separate paneler med samme navn.
 
@@ -79,7 +81,7 @@ En uoffisiell Home Assistant-integrasjon for **Exodraft Xzense** med omfattende 
 | Radiolink | Signalstyrke (0–3) mellom kontrollpanel og kraftenhet, ikke Bluetooth-signalstyrken mot Home Assistant |
 | Fyringsstyring | Start fyring, avslutt fyring, Boost, ventilasjon og vedpåfylling i relevante driftstilstander |
 | Innstillinger | Temperaturgrenser, vifteinnstillinger, Boost-/ettergangstid, lysstyrke, kontrast og lyd |
-| Bluetooth | Lokal BLE via Home Assistants Bluetooth-adaptere eller ESPHome Bluetooth-proxyer, med justerbare intervaller og automatisk reservevalg |
+| Bluetooth | Lokal BLE via Home Assistants Bluetooth-adaptere eller ESPHome Bluetooth-proxyer, med justerbare intervaller og automatisk reservevalg. Standard: 10 minutter i hvile og 60 sekunder under aktiv drift |
 | Varsling | Valgfritt varsel til én eller flere telefoner når kontrolleren går fra Drift til Utbrenning |
 | Diagnostikk | Bluetooth-diagnostikk, fastvareinformasjon og ytterligere skrivebeskyttede verdier |
 
@@ -98,7 +100,7 @@ En uoffisiell Home Assistant-integrasjon for **Exodraft Xzense** med omfattende 
 
 Integrasjonen publiseres foreløpig fra **`HACS`-grenen** og installeres i `custom_components/xzense/`. Ved nyinstallasjon trenger du ikke endre mappenavn eller kopiere Python-filer manuelt.
 
-**Valgfritt dashboardkort:** Xzense-kortet **finner sensorer og kontroller automatisk via Home Assistants enhets- og entitetsregister**, også når entitetene har fått egne navn. Har du flere Xzense-enheter, velger du riktig enhet i kortredigeringen. Manuell overstyring er fortsatt mulig. Legg til kortet med `type: custom:xzense-card`. Dashboardressursen må registreres separat (Marketplace-integrasjonen er ikke en egen frontendutvidelse). Det innebygde JavaScript-kortet serveres på `/api/xzense/xzense-card.js`. Endre eksisterende Lovelace-ressurs til `/api/xzense/xzense-card.js?v=0.5.28.9` (JavaScript-modul). Gamle ressursadresser er fjernet.
+**Valgfritt dashboardkort:** Xzense-kortet **finner sensorer og kontroller automatisk via Home Assistants enhets- og entitetsregister**, også når entitetene har fått egne navn. Har du flere Xzense-enheter, velger du riktig enhet i kortredigeringen. Manuell overstyring er fortsatt mulig. Etter installasjon lastes kortmodulen automatisk, og **Xzense Kontrollpanel** blir tilgjengelig i kortvelgeren. Legg det til på ønsket dashboard fra kortvelgeren. Integrasjonen legger det ikke automatisk inn på eksisterende dashboards.
 
 **Dashboardknapper:** Start fyring, Legg inn ved og Avslutt fyring fungerer nå også når Home Assistant viser `unknown` før knappen har vært brukt. Faktisk utilgjengelige knapper er fortsatt deaktivert.
 
@@ -106,7 +108,7 @@ Integrasjonen publiseres foreløpig fra **`HACS`-grenen** og installeres i `cust
 
 ### Status og begrensninger
 
-- **0.5.28.9** er en Marketplace-testversjon. Mappestruktur og Python-syntaks blir kontrollert automatisk.
+- **0.6.0 Beta** er en Marketplace-testversjon.
 - Funksjonaliteten bygger på korrigert **0.5.27**, med oppdaterte integrasjonsikoner og kortere integrasjonsnavn.
 - Enkelte Bluetooth-skrivekommandoer og avanserte innstillinger trenger fortsatt fysisk testing.
 - Egen fyringslogg i Home Assistant er planlagt, men ikke implementert.
