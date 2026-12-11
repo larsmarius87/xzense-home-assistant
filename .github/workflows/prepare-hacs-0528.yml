@@ -74,6 +74,8 @@ jobs:
         run: |
           set -euo pipefail
           VERSION="0.6.0b"
+          # Retarget the existing release tag to this corrected manifest commit.
+          git push --force origin "$GITHUB_SHA:refs/tags/$VERSION"
           gh release upload "$VERSION" \
             --repo "${{ github.repository }}" \
             --clobber \
