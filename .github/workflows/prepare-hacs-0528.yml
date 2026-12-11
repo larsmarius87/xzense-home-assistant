@@ -41,7 +41,7 @@ jobs:
           app=Path('custom_components/xzense')
           manifest=json.loads((app/'manifest.json').read_text())
           assert manifest['domain']=='xzense'
-          assert manifest['version']=='0.6.0b'
+          assert manifest['version']=='0.6.0b0'
           assert json.loads(Path('hacs.json').read_text())['name']=='Xzense'
           client=(app/'client.py').read_text()
           assert 'DEFAULT_UPDATE_INTERVAL_MINUTES = 10' in client
@@ -74,13 +74,7 @@ jobs:
         run: |
           set -euo pipefail
           VERSION="0.6.0b"
-          if gh release view "$VERSION" --repo "${{ github.repository }}" >/dev/null 2>&1; then
-            echo "Release $VERSION already exists; refusing to replace it."
-            exit 1
-          fi
-          gh release create "$VERSION" \
+          gh release upload "$VERSION" \
             --repo "${{ github.repository }}" \
-            --title "Xzense 0.6.0b" \
-            --notes-file "docs/releases/$VERSION.md" \
-            --prerelease \
+            --clobber \
             "dist/xzense-0.6.0b.zip"

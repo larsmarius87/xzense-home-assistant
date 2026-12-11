@@ -4,6 +4,8 @@
 
 ## 0.6.0b – Oppdatert kort og Bluetooth-standarder (11.12.2026)
 
+- Manifestversjonen er formatert som `0.6.0b0`, som godtas av Home Assistant. Nedlastingspakken i releasen er erstattet med den korrigerte manifestversjonen.
+
 - Standard Bluetooth-oppdatering i hvile endret til 10 minutter; aktiv drift bruker 60 sekunder. Eksplisitt lagrede valg beholdes.
 - Dashboardkortet har navigasjon nederst med ikoner og verktøytips, stor Start fyring-knapp og justerbare overskrifts- og ikonvalg. Kortmodulen lastes automatisk og vises i kortvelgeren.
 - Bluetooth-statusikonet vises grått når det er frakoblet og blått når det er tilkoblet. Dato og klokkeslett vises først ved feil eller når data er eldre enn 48 timer.
