@@ -52,6 +52,7 @@ jobs:
       - name: Package integration
         run: |
           python - <<'PY'
+          import json
           from pathlib import Path
           from zipfile import ZIP_DEFLATED, ZipFile
           app=Path('custom_components/xzense')
@@ -67,7 +68,7 @@ jobs:
               assert manifest['version']=='0.6.0'
           PY
       - name: Publish stable release asset
-        if: github.ref == 'refs/tags/0.6.0'
+        if: github.ref == 'refs/tags/0.6.0' || github.event_name == 'workflow_dispatch'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
