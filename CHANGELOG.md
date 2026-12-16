@@ -1,6 +1,10 @@
 # Xzense – komplett endringslogg
 
-> **Marketplace-distribusjon:** Stabil utgivelse **0.6.2** med domenet `xzense`. Historiske observasjoner nedenfor kan være overstyrt av nyere firmwarekartlegging.
+> **Marketplace-distribusjon:** Stabil utgivelse **0.6.3** med domenet `xzense`. Historiske observasjoner nedenfor kan være overstyrt av nyere firmwarekartlegging.
+
+## 0.6.3 – Vifte-slider
+
+- Hindrer at kortet tegnes på nytt mens vifte-slideren dras. Verdien vises under dragging og beholdes til Xzense bekrefter den. Feil vises dersom verdien ikke bekreftes.
 
 ## 0.6.2 – Kortinnstillinger og sliderstyring (11.12.2026)
 
